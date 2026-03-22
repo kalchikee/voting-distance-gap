@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Voting Distance Gap — Polling Place Access · Georgia</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header id="app-header">
+    <div id="title-block">
+      <h1>The Voting Distance Gap</h1>
+      <p>Polling Place Access &amp; Closure Equity · Georgia · Secretary of State 2020–2024</p>
+    </div>
+    <div id="stats-bar">
+      <div class="stat-pill"><span class="stat-num" id="stat-closed">—</span><span class="stat-label">polling places closed</span></div>
+      <div class="stat-pill"><span class="stat-num" id="stat-miles">12.8M</span><span class="stat-label">added voter-miles</span></div>
+      <div class="stat-pill"><span class="stat-num" id="stat-worst">Randolph</span><span class="stat-label">highest burden county</span></div>
+      <div class="stat-pill"><span class="stat-num" id="stat-gap">5.7x</span><span class="stat-label">equity gap ratio</span></div>
+    </div>
+  </header>
+
+  <main id="main-layout">
+    <aside id="sidebar">
+      <section class="panel">
+        <h2>Year Comparison</h2>
+        <div class="toggle-row">
+          <button class="year-btn active" id="btn-2020" data-year="2020">2020</button>
+          <button class="year-btn" id="btn-2024" data-year="2024">2024</button>
+        </div>
+        <div id="year-label" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center">Showing 2020 — pre-consolidation baseline</div>
+      </section>
+
+      <section class="panel">
+        <h2>Map Metric</h2>
+        <label class="filter-group">
+          <select id="metric-select">
+            <option value="distance">Median voting distance (miles)</option>
+            <option value="burden">Voting distance burden score</option>
+            <option value="black">% Black population</option>
+            <option value="income">Median household income</option>
+          </select>
+        </label>
+        <label class="filter-group checkbox-group">
+          <input type="checkbox" id="show-closures" checked/>Show closure locations
+        </label>
+        <label class="filter-group checkbox-group">
+          <input type="checkbox" id="show-polling" />Show all polling places
+        </label>
+      </section>
+
+      <section class="panel" id="legend-panel">
+        <h2>Voting Distance</h2>
+        <div class="gradient-bar" style="background:linear-gradient(90deg,#44cc44,#ffd700,#ff7b00,#e84141)"></div>
+        <div class="gradient-labels">
+          <span>Near</span><span>1 mi</span><span>3 mi</span><span>6 mi</span><span>10+ mi</span>
+        </div>
+        <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+          <div class="legend-item"><span class="legend-dot" style="background:#e84141;width:8px;height:8px"></span>Closed polling place</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#3b9ddd;width:6px;height:6px"></span>Open polling place</div>
+        </div>
+      </section>
+
+      <section class="panel" id="equity-panel">
+        <h2>Distance by Race</h2>
+        <div id="equity-bars"></div>
+      </section>
+
+      <section class="panel" id="info-panel" style="display:none">
+        <div id="info-header"><h2 id="info-title">—</h2><button id="info-close">✕</button></div>
+        <div id="info-content"></div>
+      </section>
+
+      <section class="panel" id="about-panel">
+        <h2>About</h2>
+        <p>Since the 2013 <em>Shelby County v. Holder</em> Supreme Court decision eliminated federal preclearance requirements, hundreds of polling places in formerly covered jurisdictions have been consolidated or closed. This project calculates network-based voting distance for every county in Georgia across two election cycles.</p>
+        <p style="margin-top:8px">Click any county to see before/after voting distance data and demographic breakdown.</p>
+        <p style="margin-top:8px">Data: Georgia Secretary of State · Census 2020 · ACS 5-Year · OpenStreetMap</p>
+      </section>
+    </aside>
+    <div id="map"></div>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
